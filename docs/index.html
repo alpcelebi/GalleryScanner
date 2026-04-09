@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceLocal - Gizlilik Odaklı Yerel Yüz Tanıma</title>
+    <style>
+        :root {
+            --bg: #0F1117;
+            --surface: #1A1E2E;
+            --accent: #4ECDC4;
+            --secondary: #45B7D1;
+            --text-primary: #F0F0F5;
+            --text-secondary: #9197A6;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+        header {
+            padding: 80px 20px;
+            text-align: center;
+            background: radial-gradient(circle at center, #1A1E2E 0%, #0F1117 100%);
+        }
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 30px rgba(78, 205, 196, 0.2);
+        }
+        h1 { font-size: 3rem; margin-bottom: 16px; color: var(--accent); }
+        .subtitle { font-size: 1.2rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 32px; }
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 12px;
+            background-color: var(--accent);
+            color: var(--bg);
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .features { padding: 80px 20px; max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
+        .feature-card { background: var(--surface); padding: 32px; border-radius: 20px; border: 1px solid #2A3040; }
+        .feature-card h3 { color: var(--secondary); margin-bottom: 12px; }
+        .feature-card p { color: var(--text-secondary); font-size: 0.95rem; }
+        footer { padding: 40px 20px; text-align: center; border-top: 1px solid #2A3040; color: var(--text-secondary); font-size: 0.9rem; }
+        footer a { color: var(--accent); text-decoration: none; margin: 0 10px; }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="assets/icon.png" alt="FaceLocal Logo" class="logo">
+        <h1>FaceLocal</h1>
+        <p class="subtitle">Fotoğraflarınızdaki yüzleri tamamen cihazınızda analiz eden, gizlilik odaklı yüz tanıma uygulaması. Hiçbir veri buluta gönderilmez.</p>
+        <a href="#" class="btn">Google Play'den İndir</a>
+    </header>
+
+    <div class="features">
+        <div class="feature-card">
+            <h3>🔒 %100 Gizli</h3>
+            <p>Tüm yüz tespiti ve eşleştirme işlemleri internet bağlantısı olmadan, sadece cihazınızda gerçekleşir.</p>
+        </div>
+        <div class="feature-card">
+            <h3>📸 Akıllı İndeksleme</h3>
+            <p>Galerinizdeki fotoğrafları hızlıca tarayın ve kişileri otomatik olarak gruplandırın.</p>
+        </div>
+        <div class="feature-card">
+            <h3>🔍 Benzer Yüz Ara</h3>
+            <p>Bir fotoğraf seçin ve saniyeler içinde kütüphanenizdeki benzer yüzleri bulun.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 FaceLocal. Tüm hakları saklıdır.</p>
+        <p>
+            <a href="privacy.html">Gizlilik Politikası</a> | 
+            <a href="https://github.com/alpcelebi">Yapımcı</a>
+        </p>
+    </footer>
+</body>
+</html>
