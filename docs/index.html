@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FaceLocal - Gizlilik Odaklı Yerel Yüz Tanıma</title>
+    <title>FaceLocal - Privacy-First Local Face Recognition</title>
     <style>
         :root {
             --bg: #0F1117;
@@ -20,8 +20,35 @@
             color: var(--text-primary);
             line-height: 1.6;
         }
+        .lang-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            gap: 4px;
+            background: var(--surface);
+            border: 1px solid #2A3040;
+            border-radius: 10px;
+            padding: 4px;
+        }
+        .lang-btn {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 8px;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .lang-btn.active {
+            background: var(--accent);
+            color: var(--bg);
+        }
         header {
-            padding: 80px 20px;
+            padding: 100px 20px 80px;
             text-align: center;
             background: radial-gradient(circle at center, #1A1E2E 0%, #0F1117 100%);
         }
@@ -45,43 +72,93 @@
             transition: transform 0.2s;
         }
         .btn:hover { transform: translateY(-2px); }
-        .features { padding: 80px 20px; max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; }
-        .feature-card { background: var(--surface); padding: 32px; border-radius: 20px; border: 1px solid #2A3040; }
+        .features {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+        .feature-card {
+            background: var(--surface);
+            padding: 32px;
+            border-radius: 20px;
+            border: 1px solid #2A3040;
+        }
         .feature-card h3 { color: var(--secondary); margin-bottom: 12px; }
         .feature-card p { color: var(--text-secondary); font-size: 0.95rem; }
-        footer { padding: 40px 20px; text-align: center; border-top: 1px solid #2A3040; color: var(--text-secondary); font-size: 0.9rem; }
+        footer {
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid #2A3040;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
         footer a { color: var(--accent); text-decoration: none; margin: 0 10px; }
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .subtitle { font-size: 1rem; }
+            header { padding: 80px 16px 60px; }
+        }
     </style>
 </head>
 <body>
-    <header>
-        <img src="assets/icon.png" alt="FaceLocal Logo" class="logo">
-        <h1>FaceLocal</h1>
-        <p class="subtitle">Fotoğraflarınızdaki yüzleri tamamen cihazınızda analiz eden, gizlilik odaklı yüz tanıma uygulaması. Hiçbir veri buluta gönderilmez.</p>
-        <a href="#" class="btn">Google Play'den İndir</a>
-    </header>
 
-    <div class="features">
-        <div class="feature-card">
-            <h3>🔒 %100 Gizli</h3>
-            <p>Tüm yüz tespiti ve eşleştirme işlemleri internet bağlantısı olmadan, sadece cihazınızda gerçekleşir.</p>
-        </div>
-        <div class="feature-card">
-            <h3>📸 Akıllı İndeksleme</h3>
-            <p>Galerinizdeki fotoğrafları hızlıca tarayın ve kişileri otomatik olarak gruplandırın.</p>
-        </div>
-        <div class="feature-card">
-            <h3>🔍 Benzer Yüz Ara</h3>
-            <p>Bir fotoğraf seçin ve saniyeler içinde kütüphanenizdeki benzer yüzleri bulun.</p>
-        </div>
+<div class="lang-switch">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('tr')">TR</button>
+</div>
+
+<header>
+    <img src="assets/icon.png" alt="FaceLocal Logo" class="logo">
+    <h1>FaceLocal</h1>
+    <p class="subtitle" data-en="A privacy-first face recognition app that analyzes faces in your photos entirely on your device. No data is ever sent to the cloud." data-tr="Fotograflarinizdaki yuzleri tamamen cihazinizda analiz eden, gizlilik odakli yuz tanima uygulamasi. Hicbir veri buluta gonderilmez."></p>
+    <a href="https://play.google.com/store/apps/details?id=com.facelocal.app" class="btn" data-en="Download on Google Play" data-tr="Google Play'den Indir"></a>
+</header>
+
+<div class="features">
+    <div class="feature-card">
+        <h3 data-en="100% Private" data-tr="%100 Gizli"></h3>
+        <p data-en="All face detection and matching happens entirely on your device, with no internet connection required." data-tr="Tum yuz tespiti ve eslestirme islemleri internet baglantisi olmadan, sadece cihazinizda gerceklesir."></p>
     </div>
+    <div class="feature-card">
+        <h3 data-en="Smart Indexing" data-tr="Akilli Indeksleme"></h3>
+        <p data-en="Quickly scan photos in your gallery and automatically group people by face." data-tr="Galerinizdeki fotograflari hizlica tarayin ve kisileri otomatik olarak gruplandirir."></p>
+    </div>
+    <div class="feature-card">
+        <h3 data-en="Find Similar Faces" data-tr="Benzer Yuz Ara"></h3>
+        <p data-en="Select a photo and find similar faces in your library within seconds." data-tr="Bir fotograf secin ve saniyeler icinde kutuphanenizdeki benzer yuzleri bulun."></p>
+    </div>
+</div>
 
-    <footer>
-        <p>&copy; 2026 FaceLocal. Tüm hakları saklıdır.</p>
-        <p>
-            <a href="privacy.html">Gizlilik Politikası</a> | 
-            <a href="https://github.com/alpcelebi">Yapımcı</a>
-        </p>
-    </footer>
+<footer>
+    <p>&copy; 2026 FaceLocal. <span data-en="All rights reserved." data-tr="Tum haklari saklidir."></span></p>
+    <p>
+        <a href="privacy.html" data-en="Privacy Policy" data-tr="Gizlilik Politikasi"></a> |
+        <a href="https://github.com/alpcelebi" data-en="Developer" data-tr="Yapimci"></a>
+    </p>
+</footer>
+
+<script>
+function setLang(lang) {
+    document.querySelectorAll('[data-en]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+    });
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.toLowerCase() === lang);
+    });
+    document.documentElement.lang = lang;
+    document.title = lang === 'en'
+        ? 'FaceLocal - Privacy-First Local Face Recognition'
+        : 'FaceLocal - Gizlilik Odakli Yerel Yuz Tanima';
+    localStorage.setItem('facelocal-lang', lang);
+}
+
+// Init: check saved preference, default to EN
+const saved = localStorage.getItem('facelocal-lang') || 'en';
+setLang(saved);
+</script>
+
 </body>
 </html>
